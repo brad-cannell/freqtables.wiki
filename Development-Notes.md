@@ -286,3 +286,40 @@ Will return a message like:
 ```
 "Passing more than one column name to the freq_table function is deprecated. Please use the dplyr::group_by() function to perform grouped analyses. For example, use `mtcars |> group_by(cyl) |> freq_table(am)` instead of `mtcars |> freq_table(cyl, am)`."
 ```
+
+
+## Create a freq_tables() (with an S) function
+
+- I'm not 100% sure about this one yet.
+- This function would allow the user to pass more than one outcome variable. It would not return a larger table than one outcome variable. It would return multiple tables -- perhaps in the form of a list or nested data frame.
+- The intent is not to use this instead of the `tabler` package. Rather, it is just a convenience option for users. The `tabler` package will also be more general. 
+
+## Examples of desired output for freq_tables()
+
+The code:
+
+```
+df |> 
+  freq_tables(sex, age)
+```
+
+Would return a nested data frame:
+
+|col  | freq_table             | 
+|-----|------------------------|
+| sex | <data.frame [32 × 11]> | 
+| age | <data.frame [32 × 11]> | 
+
+Where each nested data frame would look like this by default:
+
+| sex    | n   | prop | lcl  | ucl  |
+|--------|-----|------|------|------|
+| female | 5   | 0.50 | 0.30 | 0.70 |
+| male   | 5   | 0.50 | 0.30 | 0.70 |
+
+| age   | n   | prop | lcl  | ucl  |
+|-------|-----|------|------|------|
+| young | 8   | 0.40 | 0.20 | 0.60 |
+| old   | 12  | 0.60 | 0.40 | 0.80 |
+
+Then, we can access the tables with `purrr` or by unnesting them.
