@@ -90,9 +90,13 @@ will return:
 **Notice**:
 - We don't add any new columns. The point is to calculate the n and proportion withing levels of the grouping variables. That is all the `freq_tbl()` function is intended to do.
 
+### Other thoughts
+
+- Can we use color to make the output easier to read?
+- Should we create an option to output the results as flextable?
+
 
 
 # Find a place for it later
 
-- Use prop by default instead of percent. Its a shorter column heading and its easy to convert to percent later if I need to.
-
+- Placeholder
