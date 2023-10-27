@@ -281,4 +281,8 @@ This also means that `freq_table()` will start throwing an error if users pass m
 mtcars |> 
   freq_table(cyl, am)
 ```
-Will return a message like: "Passing more than one column name to the freq_table function is deprecated. Please use the dplyr::group_by() function to perform grouped analyses. For example, use `mtcars |> group_by(cyl) |> freq_table(am)` instead of `mtcars |> freq_table(cyl, am)`."
+Will return a message like: 
+
+```
+"Passing more than one column name to the freq_table function is deprecated. Please use the dplyr::group_by() function to perform grouped analyses. For example, use `mtcars |> group_by(cyl) |> freq_table(am)` instead of `mtcars |> freq_table(cyl, am)`."
+```
