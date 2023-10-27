@@ -323,3 +323,63 @@ Where each nested data frame would look like this by default:
 | old   | 12  | 0.60 | 0.40 | 0.80 |
 
 Then, we can access the tables with `purrr` or by unnesting them.
+
+
+## Create functions for creating and working with contingency tables
+
+### freq_xtab()
+
+```
+df |>
+  freq_xtab(exposure, outcome)
+```
+
+Creates a matrix:
+
+```
+        Outcome
+Exposure Yes No Sum
+     Yes   3  2   5
+     No    3  2   5
+     Sum   6  4  10
+```
+
+Which is essentially this code under the hood:
+
+```
+# Create a contingency table called matrix_ct
+matrix_ct <- matrix(
+  c(a = 3, b = 2, c = 3, d = 2),
+  ncol = 2,
+  byrow = TRUE
+)
+
+# Assign row and column labels to matrix_ct
+dimnames(matrix_ct) <- list(
+  Exposure = c("Yes", "No"), # Row names
+  Outcome  = c("Yes", "No")  # Then column names
+)
+
+# Create a contingency table called matrix_ct_margins
+# It is the matrix_ct with marginal totals added.
+matrix_ct_margins <- addmargins(matrix_ct)
+```
+
+And
+
+```
+df |>
+  group_by(group) |>
+  freq_xtab(exposure, outcome)
+```
+
+Would create an array of matrices.
+
+We could also add functions for:
+- `incidence_proportion()`
+- `incidence_proportion_ratio()`
+- `odds()`
+- `odds_ratio()`
+- confidence intervals
+- `interpret()`
+- p-value curves
