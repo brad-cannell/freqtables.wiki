@@ -210,7 +210,7 @@ Returns (stats truncated because they are unimportant):
 ```
 
 Notice:
-- Each analysis variable creates two administrative columns. One to contain the column name and one to contain the column level value.
+- Each analysis variable creates two administrative columns. One to contain the column name (i.e., `row_var` and `col_var`) and one to contain the column level value (i.e., `row_cat` and `col_cat`).
 - As stated above, this makes the table unnecessarily verbose for most interactive analysis scenarios.
 - However, this behavior is _helpful_ when programming with `freq_table()`. Specifically, 
   - When writing functions that use `freq_table()` the column names aren't dependent on the name of the column passed to `freq_table()`.
