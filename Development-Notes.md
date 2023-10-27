@@ -269,10 +269,16 @@ Where:
 
 ### Work with group_by()
 
+As described above with `freq_tbl()`, `freq_table()` will now work with `group_by()`. This is done for the following reasons.
+- That better fits the 'each function does one thing" paradigm of programming.
+- The `mean_tables()` function works with `group_by()`. I would like to have as much continuity as possible between `freqtables` and `meantables`.
+- Many users may assume that it works with `group_by()`.
+- It will make more sense when rename the results columns from `row_var` to `group_01_col`.
 
+This also means that `freq_table()` will start throwing an error if users pass more than one column name. For example:
 
-
-
-# Find a place for it later
-
-- Placeholder
+```
+mtcars |> 
+  freq_table(cyl, am)
+```
+Will return a message like: "Passing more than one column name to the freq_table function is deprecated. Please use the dplyr::group_by() function to perform grouped analyses. For example, use `mtcars |> group_by(cyl) |> freq_table(am)` instead of `mtcars |> freq_table(cyl, am)`."
