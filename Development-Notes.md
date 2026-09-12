@@ -1,3 +1,5 @@
+> **Core API update (2026-09-11):** The core redesign is implemented locally. See [API Specification](API-Specification) for the current calling conventions, denominators, interval formulas, and validation summary. The notes below preserve the design history; historical interval tables use the old subgroup critical value and are superseded by the executable package vignettes. Optional multi-outcome, contingency, epidemiologic, and presentation ideas remain separate work.
+
 Random notes on updating/upgrading `freqtables`. Having worked with it for a couple of years now, there are some big changes that I think would make it more useful. 
 
 ## Issues to resolve
@@ -39,8 +41,8 @@ will return:
 
 | diabetes | n  | prop |
 |----------|----|------|
-| no       | 10 | 0.50 |
-| yes      | 10 | 0.50 |
+| no       | 8  | 0.40 |
+| yes      | 12 | 0.60 |
 
 **Notice**:
 - This is `freq_tbl()`, not `freq_table()`.
@@ -93,7 +95,7 @@ will return:
 | female  | young | no          | 1  | 4          | 0.25       |
 | female  | young | yes         | 3  | 4          | 0.75       |
 | female  | old   | no          | 2  | 6          | 0.33       |
-| female  | old   | yes         | 4  | 6          | 0.66       |
+| female  | old   | yes         | 4  | 6          | 0.67       |
 | male    | young | no          | 2  | 4          | 0.50       |
 | male    | young | yes         | 2  | 4          | 0.50       |
 | male    | old   | no          | 3  | 6          | 0.50       |
@@ -121,7 +123,7 @@ Use `filter()` instead (more explicit and "do one thing"):
 
 ```
 df |> 
-  filter(!is.na(sex) & !is.na(diabetes) |>
+  filter(!is.na(sex) & !is.na(diabetes)) |>
   group_by(sex) |>
   freq_tbl(diabetes)
 ```
@@ -175,7 +177,7 @@ That's a lot!! And if the user is using `freq_table()` as part of a larger pipel
 | 8        | 1           | 2   | 14         | 0.143      | 0.032     | 0.456     |
 
 Where: 
-- `n_group` = Within each level of the `group_by()` column(s), the number of rows containing each value of the `freq_tbl()` column (i.e., the column passed to the `freq_tbl()` function).
+- `n_group` = The total number of observations in each combination of the `group_by()` columns, across all outcome categories; this is the denominator for `prop_group`.
 - `prop_group` = Within each level of the `group_by()` column(s), the proportion of rows containing each value of the `freq_tbl()` column (i.e., the column passed to the `freq_tbl()` function).
 
 This tries to strike a balance between making needed information easy to glean from the table, while also providing more information that `freq_tbl()` provides.
@@ -264,7 +266,7 @@ Where:
   - When multiple columns are passed to the `group_by()` function, then columns for `group_02_cat` through `group_0N_cat` will be created.
 - `col` = The name of the column passed to the `freq_table()` function. This column is the primary target of the analysis.
 - `cat` = Contains the levels (categories) of the column passed to the `freq_table()` function.
-- `n_group` = Within each level of the `group_by()` column(s), the number of rows containing each value of the `freq_tbl()` column (i.e., the column passed to the `freq_tbl()` function).
+- `n_group` = The total number of observations in each combination of the `group_by()` columns, across all outcome categories; this is the denominator for `prop_group`.
 - `prop_group` = Within each level of the `group_by()` column(s), the proportion of rows containing each value of the `freq_tbl()` column (i.e., the column passed to the `freq_tbl()` function).
 
 ### Work with group_by()
