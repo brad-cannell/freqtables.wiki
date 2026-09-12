@@ -8,3 +8,7 @@ Please note that this project is released with a [Contributor Code of Conduct](h
 
 If you encounter a clear bug, please file an issue with a minimal reproducible example on [GitHub](https://github.com/brad-cannell/freqtables/issues). Please post questions and general discussion under [the Discussions tab](https://github.com/brad-cannell/freqtables/discussions) or on [Stack Overflow](https://stackoverflow.com/).
 
+# Development
+
+See the [development guide](Development-Guide) for repository layout, local
+validation commands, and historical development material.
